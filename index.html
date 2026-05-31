@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Т-Банк — Добавление карты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">
+    <div class="header-logo-icon">Т</div>
+    <div>
+      <div class="header-logo-text">Т<span>—</span>Банк</div>
+    </div>
+  </div>
+  <div class="header-subtitle">Управление картами</div>
+</header>
+
+<main class="main">
+  <div class="section-title">Добавление карты</div>
+  <div class="section-sub">Введите данные вашей банковской карты</div>
+
+  <div class="card-area">
+
+    <div class="form-panel">
+      <div class="form-panel-title">Данные карты</div>
+
+      <div class="form-row">
+        <label for="bankSelect">Банк</label>
+        <select id="bankSelect">
+          <option value="">— Выберите банк —</option>
+          <option value="tbank">Т-Банк</option>
+          <option value="sber">Сбербанк</option>
+          <option value="alfa">Альфа-Банк</option>
+          <option value="vtb">ВТБ</option>
+          <option value="raif">Райффайзен</option>
+          <option value="gazprom">Газпромбанк</option>
+        </select>
+        <div class="error-msg" id="bankError">Выберите банк</div>
+      </div>
+
+      <div class="form-row">
+        <label for="psSelect">Платёжная система</label>
+        <select id="psSelect">
+          <option value="">— Выберите систему —</option>
+          <option value="visa">VISA</option>
+          <option value="mc">Mastercard</option>
+          <option value="mir">МИР</option>
+          <option value="amex">American Express</option>
+        </select>
+        <div class="error-msg" id="psError">Выберите платёжную систему</div>
+      </div>
+
+      <div class="form-row">
+        <label for="cardNumber">Номер карты</label>
+        <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" />
+        <div class="error-msg" id="numberError">Введите 16 цифр номера карты</div>
+      </div>
+
+      <div class="form-row">
+        <label for="holderName">Имя держателя</label>
+        <input type="text" id="holderName" placeholder="IVAN IVANOV" maxlength="26" autocomplete="cc-name" />
+        <div class="error-msg" id="nameError">Только латинские буквы и пробел</div>
+      </div>
+
+      <div class="form-row-double">
+        <div>
+          <label for="expMonth">Месяц</label>
+          <select id="expMonth">
+            <option value="">ММ</option>
+          </select>
+          <div class="error-msg" id="monthError">Выберите месяц</div>
+        </div>
+        <div>
+          <label for="expYear">Год</label>
+          <select id="expYear">
+            <option value="">ГГ</option>
+          </select>
+          <div class="error-msg" id="yearError">Выберите год</div>
+        </div>
+      </div>
+
+      <button class="btn-save" id="btnSave">Сохранить карту</button>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-label">Предпросмотр</div>
+      <div class="card-wrapper">
+        <div class="bank-card tbank" id="bankCard">
+          <div class="card-deco card-deco-1"></div>
+          <div class="card-deco card-deco-2"></div>
+          <div class="card-deco card-deco-3"></div>
+
+          <div class="card-top">
+            <div>
+              <div class="card-bank-name" id="cardBankName">Т—Банк</div>
+              <div class="card-bank-sub" id="cardBankSub">T-BANK</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="contactless">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                  <!-- абу бандиты пиу пиу -->
+                  <path d="M12 1C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1zm-1 17.93V17c0-.55.45-1 1-1s1 .45 1 1v1.93C10.06 18.72 8 16.55 8 14c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.55-2.06 4.72-5 4.93z" fill="currentColor" opacity="0"/>
+                  <path d="M1 9l2 2c2.76-2.76 6.57-4 10-4s7.24 1.24 10 4l2-2C21.58 5.66 17.02 4 12 4S2.42 5.66 1 9z" fill="currentColor"/>
+                  <path d="M5 13l2 2c1.38-1.38 3.28-2 5-2s3.62.62 5 2l2-2C17.14 11.14 14.65 10 12 10s-5.14 1.14-7 3z" fill="currentColor"/>
+                  <circle cx="12" cy="19" r="2" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-chip-row">
+            <div class="chip">
+              <div class="chip-line"></div>
+            </div>
+            <div class="card-ps" id="cardPs">
+              <span class="ps-visa">VISA</span>
+            </div>
+          </div>
+
+          <div class="card-number" id="cardNumberDisplay">•••• •••• •••• ••••</div>
+
+          <div class="card-bottom">
+            <div class="card-holder-block">
+              <div class="card-label-tiny">Card Holder</div>
+              <div class="card-holder-name" id="cardHolderName">YOUR NAME</div>
+            </div>
+            <div class="card-expiry-block">
+              <div class="card-label-tiny">Expires</div>
+              <div class="card-expiry" id="cardExpiry">MM/YY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-info-grid">
+        <div class="card-info-badge">
+          <div class="cib-label">Банк</div>
+          <div class="cib-value" id="badgeBank">—</div>
+        </div>
+        <div class="card-info-badge">
+          <div class="cib-label">Платёжная система</div>
+          <div class="cib-value" id="badgePs">—</div>
+        </div>
+        <div class="card-info-badge">
+          <div class="cib-label">Срок действия</div>
+          <div class="cib-value" id="badgeExpiry">—</div>
+        </div>
+        <div class="card-info-badge">
+          <div class="cib-label">Держатель</div>
+          <div class="cib-value" id="badgeHolder" style="font-size:12px; word-break:break-all;">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <div class="table-header">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="section-title" style="margin-bottom:0; font-size:20px;">Сохранённые карты</div>
+        <div class="table-count" id="tableCount">0 карт</div>
+      </div>
+      <button class="btn-clear" id="btnClear" style="display:none;">Очистить всё</button>
+    </div>
+
+    <div class="table-wrapper" id="tableWrapper">
+      <div class="table-empty" id="emptyState">
+        <div class="table-empty-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5A5A68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </div>
+        <div class="table-empty-title">Нет сохранённых карт</div>
+        <div class="table-empty-sub">Заполните форму и нажмите «Сохранить»</div>
+      </div>
+
+      <table id="cardsTable" style="display:none;">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Банк</th>
+            <th>Платёжная система</th>
+            <th>Номер карты</th>
+            <th>Держатель</th>
+            <th>Срок</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cardsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast">
+  <div class="toast-icon">
+    <svg viewBox="0 0 12 12" fill="none">
+      <path d="M2 6l3 3 5-5" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <span id="toastMsg">Карта сохранена!</span>
+</div>
+
+<script src="./main.js"></script>
+</body>
+</html>
